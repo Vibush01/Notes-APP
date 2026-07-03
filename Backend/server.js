@@ -1,11 +1,13 @@
 import express from 'express';
-import dotenv from 'dotenv';
+import { env } from './config/env.js'
+import { connectDB } from './config/db.js';
+import { configureCloudinary } from './config/cloudinary.js';
 
-dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT;
-
+const PORT = env.PORT;
+connectDB();
+configureCloudinary();
 
 app.get('/',(req,res)=>{
     res.send("Server running");
